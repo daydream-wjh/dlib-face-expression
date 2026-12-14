@@ -1,5 +1,7 @@
 # dlib-face-expression
 
+[![访客统计](https://visitor-badge.laobi.icu/badge?page_id=daydream-wjh.dlib-face-expression&left_text=Visitors&logo=github)](#访客统计)
+
 基于 **Dlib** 的人脸表情分析与识别：摄像头实时抓帧 → Dlib 检测人脸并取 68 个关键点 → 用关键点之间的几何比例算出 5–6 个表情特征 → **KNN** 分类成 7 类表情，结果直接叠加在视频画面上。
 
 > 2019 年四人小组课程项目，共同完成，开发周期 7 天 + 结题完善报告 2 天，完成时间 2019 年 7 月 11 日，**已申请软件著作权**。
@@ -126,3 +128,14 @@ python main.py
 - **大文件入库**：`shape_predictor_68_face_landmarks.dat` 约 96 MB 直接提交，未用 Git LFS。
 - **杂项入库**：`.idea/`、`face/.DS_Store` 都被提交。
 - 摄像头索引固定为 `0`，分辨率先 `cap.set(3, 144)` 又在主循环里改成 480，实际生效值取决于后端。
+
+## 访客统计
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/visitor-stats/visitor-trend-dark.svg">
+  <img alt="访客趋势折线图：GitHub 官方流量统计的每日页面浏览量与独立访客数" src="docs/assets/visitor-stats/visitor-trend-light.svg" width="860">
+</picture>
+
+折线图数据来自 GitHub 官方 Traffic API：蓝线是每日页面浏览量（PV），橙线是每日独立访客数（UV，按日去重）。GitHub 只保留最近 14 天明细，[GitHub Actions 工作流](.github/workflows/visitor-stats.yml)每天把最新数据合并进[仓库内历史记录](docs/assets/visitor-stats/history.json)，再绘制成最近 30 天的趋势图（不足 30 天时展示已有全部天数）。
+
+顶部访客徽章由第三方按图片加载次数计数，与这里的 GitHub 官方流量口径不同，两者数值会有差异；徽章与图表都只与仓库页面有关。
